@@ -1,0 +1,16 @@
+{
+  "name": "family-moments",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-04-01",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  "images": { "binding": "IMAGES" },
+  "ratelimits": [
+    { "name": "LOGIN", "namespace_id": "101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "TOTAL", "namespace_id": "102", "simple": { "limit": 15, "period": 60 } }
+  ]
+}

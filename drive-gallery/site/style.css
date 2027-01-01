@@ -1,0 +1,26 @@
+*{box-sizing:border-box}body{margin:0;color:#19191b;font:16px/1.45 system-ui,sans-serif}
+button,input,a{color:inherit;font:inherit}button,a{cursor:pointer;border:none;text-decoration:none;line-height:1.3}
+button{background:#eeeef0;padding:11px 19px;border-radius:44px;font-weight:550}
+button:hover{background:#dddde2}button:disabled{opacity:.35;cursor:default}
+.entry{min-height:100svh;display:grid;place-items:center}
+.entry main{max-width:390px}.entry .brand{width:90%;margin:auto;display:block}
+.entry form{display:grid;gap:14px;margin-top:40px}.entry button,#more{background:#19191b;color:white}
+.entry input{padding:14px;border-radius:12px;border:1px solid #ccc}.entry [role=alert]{color:#a22416}
+main{width:min(91%,1440px);margin:auto;padding-bottom:56px}
+header,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.brand{width:min(57%,302px);height:auto}.hero{position:relative;isolation:isolate;border-radius:26px;overflow:hidden;height:clamp(370px,38vw,560px);background:#444;color:white}
+.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:'';z-index:-1;background:linear-gradient(0deg,#0007,transparent 70%)}
+.hero div{position:absolute;bottom:9%;left:6%}.hero button{background:white;color:#111}
+h1,h2{letter-spacing:-.04em;line-height:1.07}h1{font-size:clamp(47px,5vw,74px);margin:0 0 22px}
+h2{font-size:clamp(25px,3vw,40px);margin:38px 0 20px}
+#gallery{display:flex;flex-wrap:wrap;gap:8px}#gallery:after{content:'';flex-grow:12}
+#gallery button{flex:1.5 0 280px;background:#f1f1f2;padding:0;border-radius:13px;overflow:hidden;position:relative}
+#gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#status{text-align:center;color:#626265}#more{margin:24px auto}#more:not([hidden]){display:block}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#101010;color:#fff;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0 3%}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog button{color:#111;font-size:14px}dialog a{margin-left:auto;font-size:14px}
+.view{min-height:0;display:grid;place-items:center;overflow:hidden}.view img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+@media(max-width:560px){button{padding:11px 13px}.tools{gap:6px;font-size:13px}.hero{height:105vw}.hero,.hero img{border-radius:18px}#gallery{gap:5px}#gallery button{border-radius:9px}}

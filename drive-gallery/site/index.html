@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Семейный альбом</title><link rel="stylesheet" href="/style.css"><script defer src="/album.js"></script></head>
+<body><main><header><img class="brand" src="/brand.svg" alt="Семейный альбом"><form action="/logout" method="post"><button>Выйти</button></form></header>
+<section class="hero" hidden><img alt="" id="heroPhoto"><div><h1>Вместе</h1><button id="play">Смотреть историю</button></div></section>
+<h2>Фотографии</h2><div id="gallery"></div><p id="status" role="status">Загружаем снимки…</p>
+<button hidden id="more">Показать ещё</button></main>
+<dialog aria-label="Просмотр фотографии"><div class="tools"><span id="index"></span><a id="download" download>Скачать оригинал</a><button id="close">Закрыть</button></div>
+<div class="view"><img id="full" alt="Семейная фотография"><p id="problem" hidden>Превью недоступно. Можно скачать оригинал.</p></div>
+<div class="tools"><button id="prev">Назад</button><button id="toggle">Слайд-шоу</button><button id="next">Дальше</button></div></dialog>
+</body></html>
