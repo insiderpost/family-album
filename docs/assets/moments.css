@@ -909,3 +909,87 @@ body.gliding .grid{transform:none}
  .tools{gap:4px}
  .titleRow h2{font-size:22px}
 }
+/* Mobile spacing. Keep the existing floating capsule and the 5 original tabs. */
+@media (max-width:720px), (max-width:900px) and (max-height:510px) and (orientation:landscape) {
+  :root {
+    --phone-side:max(var(--edge),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    --dock-offset:max(12px,env(safe-area-inset-bottom,0px));
+    --dock-item:55px;
+    --dock-pad:5px;
+    --dock-height:calc(var(--dock-item) + 2 * var(--dock-pad) + 2px);
+    --dock-room:calc(var(--dock-offset) + var(--dock-height) + 12px);
+    scroll-padding-block:calc(var(--top) + env(safe-area-inset-top,0px) + 8px) var(--dock-room);
+  }
+  .wrap {width:calc(100% - 2 * var(--phone-side))}
+  header {padding-top:env(safe-area-inset-top,0px)}
+  .bar .actions {flex:none}
+  .bar .actions .circle {width:44px;height:44px}
+  .bar .logo {min-width:0;max-width:calc(100% - 128px)}
+  .nav {bottom:var(--dock-offset);padding:var(--dock-pad)}
+  .nav button {height:var(--dock-item)}
+  main {padding-bottom:var(--dock-room)}
+  body:after {height:var(--dock-room)}
+  .movingDate,#notice {bottom:var(--dock-room)}
+  .end {margin-top:20px}
+  .storyTags {margin-bottom:0}
+  .storyTags button {min-height:44px;max-width:100%;overflow-wrap:anywhere}
+  .tile .like.liked:after {content:"";position:absolute;inset:-4px}
+  .tile .like:focus-visible {opacity:1;pointer-events:auto}
+
+  /* During selection, the existing floating actions occupy the dock's space. */
+  @supports selector(body:has(*)) {
+    body:has(#pickBar:not([hidden])) .nav {visibility:hidden;pointer-events:none}
+    #pickBar:not([hidden]) {
+      bottom:var(--dock-offset);min-height:var(--dock-height);
+      width:min(500px,calc(100% - 2 * var(--phone-side)));
+      padding:4px 8px;justify-content:space-evenly;gap:3px;
+    }
+    #pickBar .circle {min-width:34px;min-height:40px}
+    #pickBar .primary {min-height:40px;padding-inline:8px}
+  }
+}
+@media (max-width:720px) {
+  /* Align actions with their two cover columns. Preserve names and order. */
+  .pagehead>*,.albumText,.groupbar>*,.intro .btns button {min-width:0;max-width:100%}
+  .pagehead h1,.intro h1,.pagehead .btns button,.card small,.card time {overflow-wrap:anywhere}
+  .catalog .card {align-self:start}
+  .catalog .card h3 {margin-top:10px;margin-bottom:4px;text-wrap:pretty}
+  .pagehead .sub {margin-top:6px}
+  body[data-page="sets"] .pagehead .sub {text-wrap:balance}
+  body[data-page="sets"] .pagehead .btns {
+    width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--railGap);align-items:stretch;
+  }
+  body[data-page="sets"] .pagehead .btns button {
+    min-width:0;min-height:44px;gap:6px;padding:6px;white-space:normal;line-height:1.25;
+  }
+  body[data-page="albums"] .pagehead {gap:12px;padding-bottom:14px}
+  body[data-page="albums"] .pagehead:has(+.sorter) {padding-bottom:0}
+  .pagehead+.sorter {margin:0 0 6px}
+  .sorter .action {min-height:44px}
+  body[data-page="video"] .pagehead+.groupbar {padding-block:0 12px}
+  body[data-page="video"] .pagehead {gap:12px}
+  .groupbar .tools {flex-wrap:wrap}
+  .heroCopy .btns,.intro .btns {row-gap:8px}
+  .intro .btns button {flex-grow:1;min-height:44px}
+}
+@media (max-width:540px) {
+  body[data-page="feed"] .pagehead>.segments {
+    display:grid;grid-template-columns:1fr 1.2fr 1.55fr .8fr;
+  }
+  .pagehead .segments button {min-width:0;height:auto;min-height:36px;padding-inline:4px}
+}
+@media (max-width:374px) {
+  :root {--dock-item:50px;--dock-pad:4px}
+  .nav button {font-size:10px}
+  .heroCopy .btns {column-gap:9px}
+  .hero .playStory {padding-inline:12px}
+  .hero .details {column-gap:4px}
+  .intro .btns {column-gap:6px}
+  body[data-page="video"] .pagehead .btns {flex:1 0 auto}
+  body[data-page="video"] .pagehead .btns button {flex-grow:1;min-height:44px}
+  #pickBar:not([hidden]) {width:calc(100% - 12px);padding-inline:5px;gap:2px}
+  #pickBar .primary {padding-inline:5px}
+}
+@media (max-width:900px) and (max-height:510px) and (orientation:landscape) {
+  :root {--dock-item:44px;--dock-offset:max(7px,env(safe-area-inset-bottom,0px))}
+}
