@@ -63,7 +63,7 @@ function collections(){
   {id:'winter',title:'Согреваемся',items:all.filter(x=>group(x).tags.includes('зима'))}
  ]
 }
-function setCard(s){return btn(s.id==='fav'?'go:fav':'set:'+s.id,'<div class="poster collage">'+(s.items.length?s.items.slice(0,3).map(x=>'<img src="'+thumb(x)+'" loading="lazy" alt="">').join(''):'<div class="isolated">'+icon('heart')+'</div>')+'</div><h3>'+esc(s.title)+'</h3><small>'+(count(s.items)||'Пока пусто')+'</small>','card')}
+function setCard(s){return btn(s.id==='fav'?'go:fav':'set:'+s.id,'<div class="poster collage">'+(s.items.length?s.items.slice(0,3).map(x=>'<img loading="lazy" src="'+thumb(x)+'" alt="">').join(''):'<div class="isolated">'+icon('heart')+'</div>')+'</div><h3>'+esc(s.title)+'</h3><small>'+(count(s.items)||'Пока пусто')+'</small>','card')}
 function baseLibrary(){
  if(view==='album'){
   let g=albums[+detail];list=filtered(g.items)
